@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1280" />
+<title>TOZ · Project Hub</title>
+<link rel="stylesheet" href="styles/brand.css" />
+<style>
+  body{ background: var(--void); color: var(--bone); font-family: var(--font-body-en);}
+
+  .doc{ max-width: 1280px; margin: 0 auto; padding: 0 64px 120px; position: relative;}
+
+  /* ============ TOP BAR ============ */
+  .topbar{
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 28px 0 22px;
+    border-bottom: 1px solid var(--steel);
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: .25em;
+    color: var(--bone-soft); text-transform: uppercase;
+  }
+  .topbar .left{ display:flex; align-items:center; gap: 18px;}
+  .topbar .left > *{ white-space: nowrap;}
+  .topbar .lm{ width: 32px; height: 32px; border-radius: 50%; overflow:hidden; border:1px solid var(--steel-2);}
+  .topbar .lm img{ width:100%; height:100%; object-fit:cover;}
+  .topbar b{ color: var(--bone);}
+  .topbar .right{ display:flex; gap: 18px; align-items:center;}
+  .topbar .right > *{ white-space: nowrap;}
+  .topbar .classif{ color: var(--paper); background: var(--blood); padding: 4px 10px; letter-spacing: .3em; font-weight: 700;}
+
+  /* ============ HERO ============ */
+  .hero{
+    margin: 32px 0 80px;
+    border: 1px solid var(--steel);
+    background:
+      radial-gradient(ellipse 70% 60% at 50% 45%, rgba(190,42,42,.22) 0%, transparent 75%),
+      linear-gradient(180deg, #0B0B0F 0%, var(--void) 100%);
+    overflow: hidden;
+    min-height: 520px;
+    display:grid; grid-template-columns: 1.1fr 1fr;
+    position: relative;
+  }
+  .hero::before{
+    content:""; position:absolute; inset:0;
+    background:
+      repeating-linear-gradient(0deg, transparent 0 24px, rgba(255,255,255,.012) 24px 25px),
+      repeating-linear-gradient(90deg, transparent 0 24px, rgba(255,255,255,.012) 24px 25px);
+    pointer-events:none;
+  }
+  .hero::after{
+    content:""; position:absolute; inset:0;
+    background-image: var(--grain);
+    mix-blend-mode: overlay; opacity: .25; pointer-events: none;
+  }
+
+  .hero-left{
+    padding: 56px 56px 48px;
+    display:flex; flex-direction: column; justify-content: space-between;
+    border-right: 1px solid var(--steel);
+    position: relative; z-index: 2;
+  }
+  .hero-right{
+    padding: 56px 56px 48px;
+    display:flex; flex-direction: column; justify-content: space-between;
+    align-items: flex-end;
+    position: relative; z-index: 2;
+  }
+
+  .stamp-row{
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: .3em;
+    color: var(--crimson); text-transform: uppercase; font-weight: 700;
+    display:flex; align-items: center; gap: 12px;
+  }
+  .stamp-row::before{ content:""; width: 28px; height: 1px; background: var(--crimson);}
+
+  .hero h1{
+    font-family: var(--font-display-en); font-weight: 900;
+    font-size: 96px; line-height: .88; letter-spacing: 0;
+    color: var(--bone); text-transform: uppercase;
+    margin: 28px 0 0;
+  }
+  .hero h1 .red{ color: var(--crimson);}
+  .hero h1 .sub{
+    display: block;
+    font-size: 18px; letter-spacing: .25em;
+    color: var(--bone-dim); font-weight: 700;
+    margin-top: 14px;
+  }
+  .hero .tag-ar{
+    font-family: var(--font-display-ar); font-weight: 900;
+    font-size: 36px; color: var(--bone);
+    direction: rtl; text-align: left;
+    margin-top: 24px;
+  }
+  .hero .tag-ar small{
+    display:block;
+    font-family: var(--font-body-ar); font-weight: 500;
+    font-size: 16px;
+    color: var(--bone-dim);
+    margin-top: 6px;
+    line-height: 1.6;
+  }
+
+  .hero .meta{
+    border-top: 1px solid var(--steel);
+    padding-top: 22px;
+    margin-top: 32px;
+    display:grid; grid-template-columns: 1fr 1fr;
+    gap: 14px 32px;
+  }
+  .hero .meta .row{
+    display:flex; justify-content: space-between; gap: 16px;
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: .18em;
+    text-transform: uppercase;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--steel);
+  }
+  .hero .meta .k{ color: var(--bone-soft);}
+  .hero .meta .v{ color: var(--bone); font-weight: 700;}
+
+  .hero-tags{ display:flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end;}
+  .hero-tags .tag{
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: .25em;
+    text-transform: uppercase; padding: 6px 10px;
+    border: 1px solid var(--steel-2); color: var(--bone-dim);
+    white-space: nowrap;
+  }
+  .hero-tags .tag.red{ color: var(--crimson); border-color: var(--blood);}
+
+  .hero-logo{
+    width: 280px; height: 280px; border-radius: 50%;
+    overflow: hidden; position: relative;
+    filter: drop-shadow(0 0 80px rgba(190,42,42,.32));
+  }
+  .hero-logo img{ width: 100%; height: 100%; object-fit: cover;}
+  .hero-logo::after{
+    content:""; position:absolute; inset:-12px;
+    border: 1px dashed rgba(190,42,42,.4);
+    border-radius: 50%;
+  }
+
+  .hero-foot{
+    text-align: right;
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: .25em;
+    color: var(--bone-dim); text-transform: uppercase;
+    line-height: 1.7;
+  }
+  .hero-foot b{ color: var(--bone);}
+
+  /* ============ SECTION HEAD ============ */
+  .sec-head{
+    display:flex; align-items: flex-end; justify-content: space-between;
+    margin-bottom: 36px; gap: 32px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--steel);
+  }
+  .sec-head > div:first-child{ flex: 1 1 auto; min-width: 0;}
+  .sec-head .label{
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: .35em;
+    color: var(--crimson); margin-bottom: 8px; text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .sec-head h2{
+    font-family: var(--font-display-en); font-weight: 900;
+    font-size: 48px; line-height: .9; letter-spacing: .01em;
+    text-transform: uppercase; white-space: nowrap;
+    color: var(--bone);
+  }
+  .sec-head .ar{
+    font-family: var(--font-display-ar); font-weight: 800;
+    font-size: 22px; color: var(--bone-dim);
+    text-align: right;
+  }
+  .sec-head .num{
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: .25em;
+    color: var(--bone-soft); white-space: nowrap;
+  }
+
+  /* ============ DELIVERABLE CARDS ============ */
+  .deliv-grid{
+    display:grid; grid-template-columns: 1fr; gap: 4px;
+    margin-bottom: 88px;
+  }
+
+  .deliv-card{
+    border: 1px solid var(--steel);
+    background: var(--char);
+    position: relative;
+    display:grid; grid-template-columns: 380px 1fr;
+    min-height: 280px;
+    overflow: hidden;
+    transition: border-color .18s ease, transform .18s ease;
+  }
+  .deliv-card:hover{
+    border-color: var(--crimson);
+    transform: translateY(-1px);
+  }
+  .deliv-card .thumb{
+    background: var(--ash);
+    border-right: 1px solid var(--steel);
+    position: relative; overflow: hidden;
+    display:flex; align-items: center; justify-content: center;
+    padding: 24px;
+  }
+  .deliv-card .thumb::before{
+    content:""; position:absolute; inset:0;
+    background:
+      repeating-linear-gradient(0deg, transparent 0 24px, rgba(255,255,255,.012) 24px 25px),
+      repeating-linear-gradient(90deg, transparent 0 24px, rgba(255,255,255,.012) 24px 25px);
+  }
+  .deliv-card .body{
+    padding: 28px 36px 28px 32px;
+    display:flex; flex-direction: column; justify-content: space-between;
+    position: relative;
+  }
+  .deliv-card .body::before{
+    content:""; position:absolute; top: 0; left: 0; bottom: 0; width: 3px;
+    background: var(--crimson);
+  }
+
+  .deliv-card .head{
+    display:flex; justify-content: space-between; align-items: flex-start; gap: 24px;
+    margin-bottom: 14px;
+  }
+  .deliv-card .id-row{
+    display:flex; gap: 12px; align-items: center;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .deliv-card .id-chip{
+    font-family: var(--font-mono); font-weight: 700; font-size: 11px;
+    letter-spacing: .2em; color: var(--crimson);
+    border: 1.5px solid var(--crimson); padding: 4px 10px;
+    text-transform: uppercase; white-space: nowrap;
+  }
+  .deliv-card .status{
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: .25em;
+    text-transform: uppercase;
+    padding: 4px 10px; border: 1px solid;
+    white-space: nowrap;
+  }
+  .deliv-card .status.ready{ color: #6fb38a; border-color: #6fb38a;}
+  .deliv-card .status.draft{ color: var(--ember); border-color: var(--ember);}
+
+  .deliv-card h3{
+    font-family: var(--font-display-en); font-weight: 900;
+    font-size: 36px; line-height: .95;
+    letter-spacing: .01em; text-transform: uppercase;
+    color: var(--bone);
+    margin-bottom: 6px;
+  }
+  .deliv-card .h-ar{
+    font-family: var(--font-display-ar); font-weight: 800;
+    font-size: 22px; color: var(--bone-dim);
+    direction: rtl; text-align: left;
+    margin-bottom: 18px;
+  }
+  .deliv-card .desc{
+    font-family: var(--font-body-en); font-size: 14px; line-height: 1.7;
+    color: var(--bone-dim);
+    margin-bottom: 22px;
+    max-width: 580px;
+  }
+  .deliv-card .desc b{ color: var(--bone);}
+
+  .deliv-card .feats{
+    display:flex; flex-wrap: wrap; gap: 6px;
+    margin-bottom: 22px;
+  }
+  .deliv-card .feats .ft{
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: .18em;
+    text-transform: uppercase; padding: 5px 10px;
+    background: var(--ash); border: 1px solid var(--steel-2); color: var(--bone-dim);
+    white-space: nowrap;
+  }
+
+  .deliv-card .actions{
+    display:flex; gap: 10px; flex-wrap: wrap;
+    margin-top: auto;
+  }
+  .deliv-card .btn{
+    font-family: var(--font-display-en); font-weight: 900;
+    font-size: 13px; letter-spacing: .15em; text-transform: uppercase;
+    padding: 12px 18px;
+    border: 0; cursor: pointer;
+    text-decoration: none; display: inline-block;
+    transition: all .15s ease;
+  }
+  .deliv-card .btn.primary{ background: var(--crimson); color: var(--paper);}
+  .deliv-card .btn.primary:hover{ background: var(--ember);}
+  .deliv-card .btn.ghost{ background: transparent; color: var(--bone); border: 1px solid var(--steel-2);}
+  .deliv-card .btn.ghost:hover{ border-color: var(--crimson); color: var(--crimson);}
+
+  /* ============ MINI THUMBNAILS ============ */
+  /* D01 Brand Book — color swatches arrangement */
+  .thumb-brand{
+    width: 100%; height: 100%;
+    display:grid; grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 4px; align-items: stretch;
+  }
+  .thumb-brand .b1{ background: var(--blood); display:flex; align-items: flex-end; padding: 14px; color: var(--paper); font-family: var(--font-display-en); font-weight: 900; font-size: 18px; letter-spacing: .04em; text-transform: uppercase;}
+  .thumb-brand .b2{ background: var(--void); border: 1px solid var(--steel); display:flex; align-items: flex-end; padding: 14px; color: var(--bone); font-family: var(--font-display-en); font-weight: 900; font-size: 18px; letter-spacing: .04em; text-transform: uppercase;}
+  .thumb-brand .b3{ background: var(--bone); display:flex; align-items: flex-end; padding: 14px; color: #1a1a1a; font-family: var(--font-display-en); font-weight: 900; font-size: 18px; letter-spacing: .04em; text-transform: uppercase;}
+
+  /* D02 Field Manual — dossier page mock */
+  .thumb-manual{
+    width: 100%; height: 100%;
+    background: var(--void); border: 1px solid var(--steel);
+    padding: 22px; position: relative; overflow: hidden;
+    display:flex; flex-direction: column; gap: 12px;
+  }
+  .thumb-manual::before{
+    content:""; position:absolute; right:0; top:0; bottom:0; width: 4px; background: var(--crimson);
+  }
+  .thumb-manual .lab{ font-family: var(--font-mono); font-size: 9px; letter-spacing: .3em; color: var(--crimson); text-transform: uppercase;}
+  .thumb-manual .num{ font-family: var(--font-display-en); font-weight: 900; font-size: 70px; line-height: .85; color: transparent; -webkit-text-stroke: 1.5px var(--crimson); position: absolute; right: 22px; top: 18px;}
+  .thumb-manual h4{ font-family: var(--font-display-ar); font-weight: 900; font-size: 22px; color: var(--bone); direction: rtl; text-align: right; margin-top: auto;}
+  .thumb-manual .sub{ font-family: var(--font-display-en); font-weight: 800; font-size: 11px; letter-spacing: .15em; color: var(--bone-dim); text-transform: uppercase;}
+  .thumb-manual .rules{ display:grid; gap: 6px; margin-top: 12px;}
+  .thumb-manual .rules .r{
+    background: var(--char); border-left: 2px solid var(--crimson);
+    height: 8px;
+  }
+  .thumb-manual .rules .r:nth-child(2){ width: 88%;}
+  .thumb-manual .rules .r:nth-child(3){ width: 72%;}
+
+  /* D03 Asset Pack — split poster mosaic */
+  .thumb-assets{
+    width: 100%; height: 100%;
+    display:grid; grid-template-columns: 1.2fr 1fr; gap: 4px; align-items: stretch;
+    background: transparent;
+  }
+  .thumb-assets .ta-l{
+    background: linear-gradient(135deg, #0b0b0f 0%, #07070A 100%);
+    border: 1px solid var(--steel);
+    display:flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .thumb-assets .ta-l .mini-logo{ width: 90px; height: 90px; border-radius: 50%; overflow: hidden; filter: drop-shadow(0 0 20px rgba(190,42,42,.4));}
+  .thumb-assets .ta-l .mini-logo img{ width:100%; height:100%; object-fit: cover;}
+  .thumb-assets .ta-r{ display:grid; grid-template-rows: 1fr 1fr; gap: 4px;}
+  .thumb-assets .ta-r .cell{
+    border: 1px solid var(--steel);
+    background: var(--ash);
+    display:flex; align-items: center; justify-content: center;
+    font-family: var(--font-display-en); font-weight: 900; font-size: 14px;
+    letter-spacing: .12em; color: var(--bone); text-transform: uppercase;
+    text-align: center; padding: 8px;
+    position: relative;
+  }
+  .thumb-assets .ta-r .cell.red{ background: var(--blood); color: var(--paper);}
+  .thumb-assets .ta-r .cell .ar{
+    display:block; font-family: var(--font-display-ar); font-size: 16px;
+    margin-top: 4px; letter-spacing: 0; color: inherit;
+  }
+
+  /* ============ QUICK ACTIONS ============ */
+  .quick{
+    display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px;
+    border: 1px solid var(--steel);
+    margin-bottom: 88px;
+  }
+  .qcard{
+    background: var(--char); padding: 22px 26px;
+    display:flex; flex-direction: column; justify-content: space-between;
+    min-height: 140px;
+  }
+  .qcard .lbl{ font-family: var(--font-mono); font-size: 10px; letter-spacing: .25em; color: var(--bone-soft); text-transform: uppercase; margin-bottom: 8px;}
+  .qcard h4{ font-family: var(--font-display-en); font-weight: 900; font-size: 18px; letter-spacing: .04em; text-transform: uppercase; color: var(--bone); margin-bottom: 8px;}
+  .qcard p{ font-family: var(--font-body-en); font-size: 13px; color: var(--bone-dim); line-height: 1.6; margin-bottom: 14px;}
+  .qcard a{
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: .2em;
+    color: var(--crimson); text-transform: uppercase; font-weight: 700;
+    border: 1px solid var(--crimson); padding: 6px 10px; align-self: flex-start;
+    text-decoration: none;
+  }
+  .qcard a:hover{ background: var(--crimson); color: var(--paper);}
+
+  /* ============ FOOTER ============ */
+  .foot{
+    margin-top: 60px;
+    border-top: 1px solid var(--steel);
+    padding-top: 28px;
+    display:flex; justify-content: space-between; align-items: center;
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: .25em;
+    color: var(--bone-soft); text-transform: uppercase;
+  }
+  .foot .stamp-end{
+    color: var(--crimson); border: 1.5px solid var(--crimson);
+    padding: 6px 14px; font-weight: 700;
+  }
+</style>
+</head>
+<body>
+
+<div class="doc" data-screen-label="00 Project Hub">
+
+  <!-- ===== TOP BAR ===== -->
+  <div class="topbar">
+    <div class="left">
+      <div class="lm"><img src="assets/logo.jpg" alt="TOZ"/></div>
+      <span>FILE <b>TOZ–INDEX–00</b></span>
+      <span>REV <b>1.0</b> · 2026</span>
+    </div>
+    <div class="right">
+      <span class="classif">PROJECT HUB</span>
+      <span>// MASTER INDEX</span>
+    </div>
+  </div>
+
+  <!-- ===== HERO ===== -->
+  <div class="hero">
+    <div class="hero-left">
+      <div>
+        <div class="stamp-row">TOZ Master Index / فهرس المشروع</div>
+        <h1>
+          TACTICAL<br/>OPERATIONS <span class="red">Z</span>
+          <span class="sub">PROJECT HUB · MASTER INDEX</span>
+        </h1>
+        <div class="tag-ar">
+          عمليات تكتيكية ـ زد
+          <small>سيرفر زومبي عسكري على Arma Reforger<br/>دليل المشروع الكامل · هوية · قوانين · أصول داخل اللعبة</small>
+        </div>
+      </div>
+
+      <div class="meta">
+        <div class="row"><span class="k">Platform</span><span class="v">Arma Reforger</span></div>
+        <div class="row"><span class="k">Genre</span><span class="v">Zombie · Milsim · RP</span></div>
+        <div class="row"><span class="k">Language</span><span class="v">Arabic · RTL</span></div>
+        <div class="row"><span class="k">Edition</span><span class="v">v1.0 · 2026</span></div>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-tags">
+        <span class="tag red">// LIVE</span>
+        <span class="tag">3 DELIVERABLES</span>
+        <span class="tag">v1.0</span>
+      </div>
+      <div class="hero-logo"><img src="assets/logo.jpg" alt="TOZ"/></div>
+      <div class="hero-foot">
+        Visual System<br/>
+        <b>Red · Bone · Black</b><br/>
+        Cinematic · Premium · Serious
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ===== DELIVERABLES ===== -->
+  <div class="sec-head">
+    <div>
+      <div class="label">// 01 — DELIVERABLES</div>
+      <h2>Deliverables</h2>
+    </div>
+    <div class="num">03 / 03</div>
+    <div class="ar">المخرجات</div>
+  </div>
+
+  <div class="deliv-grid">
+
+    <!-- ============ D01 BRAND IDENTITY ============ -->
+    <a href="Brand Identity.html" class="deliv-card">
+      <div class="thumb">
+        <div class="thumb-brand">
+          <div class="b1">Blood</div>
+          <div class="b2">Void</div>
+          <div class="b3">Bone</div>
+        </div>
+      </div>
+      <div class="body">
+        <div class="id-row">
+          <span class="id-chip">D01 · BRAND</span>
+          <span class="status ready">// READY</span>
+        </div>
+        <div class="head">
+          <div>
+            <h3>Brand Identity Book</h3>
+            <div class="h-ar">كتاب الهوية البصرية</div>
+          </div>
+        </div>
+        <div class="desc">
+          The visual system that grounds every other deliverable. Defines the <b>color palette</b>, <b>typography hierarchy</b>, <b>logo usage</b>, <b>visual motifs</b> (brackets, stamps, hazard tape, chevron stripes), and <b>brand voice</b>. Every TOZ asset inherits its DNA from this document.
+        </div>
+        <div class="feats">
+          <span class="ft">Color System</span>
+          <span class="ft">Type Hierarchy</span>
+          <span class="ft">Logo Rules</span>
+          <span class="ft">6 Motifs</span>
+          <span class="ft">Voice Guide</span>
+          <span class="ft">UI Toolkit</span>
+        </div>
+        <div class="actions">
+          <span class="btn primary">Open · افتح</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- ============ D02 FIELD MANUAL ============ -->
+    <a href="Army Field Manual.html" class="deliv-card">
+      <div class="thumb">
+        <div class="thumb-manual">
+          <div class="lab">// SECTION 02</div>
+          <div class="num">02</div>
+          <h4>القوانين العسكرية</h4>
+          <div class="sub">General Conduct</div>
+          <div class="rules">
+            <div class="r"></div>
+            <div class="r"></div>
+            <div class="r"></div>
+          </div>
+        </div>
+      </div>
+      <div class="body">
+        <div class="id-row">
+          <span class="id-chip">D02 · DOCUMENT</span>
+          <span class="status ready">// READY</span>
+        </div>
+        <div class="head">
+          <div>
+            <h3>Army Field Manual</h3>
+            <div class="h-ar">دليل قوانين الجيش · FM–01</div>
+          </div>
+        </div>
+        <div class="desc">
+          Cinematic <b>13-section bilingual dossier</b> containing every army rule, the penalty tier system, military rank structure, squad organization, chain of command, and radio protocols. All original Arabic text preserved verbatim. Print-ready PDF available.
+        </div>
+        <div class="feats">
+          <span class="ft">13 Sections</span>
+          <span class="ft">RTL Arabic</span>
+          <span class="ft">Penalty Tiers</span>
+          <span class="ft">Rank Structure</span>
+          <span class="ft">Radio Protocols</span>
+          <span class="ft">PDF Ready</span>
+        </div>
+        <div class="actions">
+          <span class="btn primary">Open Manual · افتح الدليل</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- ============ D03 ASSET PACK ============ -->
+    <a href="In-Game Asset Pack.html" class="deliv-card">
+      <div class="thumb">
+        <div class="thumb-assets">
+          <div class="ta-l">
+            <div class="mini-logo"><img src="assets/logo.jpg" alt=""/></div>
+          </div>
+          <div class="ta-r">
+            <div class="cell red">ENLIST<span class="ar">انضم</span></div>
+            <div class="cell">ALERT<span class="ar">تنبيه</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="body">
+        <div class="id-row">
+          <span class="id-chip">D03 · ASSETS</span>
+          <span class="status ready">// READY</span>
+        </div>
+        <div class="head">
+          <div>
+            <h3>In-Game Asset Pack</h3>
+            <div class="h-ar">حزمة الأصول داخل اللعبة</div>
+          </div>
+        </div>
+        <div class="desc">
+          A pan/zoom canvas containing the <b>7 in-game presentation assets</b>: server splash, faction identity board, mission briefing template, operation alert banner, recruitment poster, penalty poster, and rank ID card. Click any artboard to open it fullscreen.
+        </div>
+        <div class="feats">
+          <span class="ft">Server Splash</span>
+          <span class="ft">Identity Board</span>
+          <span class="ft">Mission Brief</span>
+          <span class="ft">Alert Banner</span>
+          <span class="ft">Recruitment</span>
+          <span class="ft">Penalty Poster</span>
+          <span class="ft">Rank ID</span>
+        </div>
+        <div class="actions">
+          <span class="btn primary">Open Canvas · افتح اللوحة</span>
+        </div>
+      </div>
+    </a>
+
+  </div>
+
+
+  <!-- ===== QUICK ACTIONS ===== -->
+  <div class="sec-head">
+    <div>
+      <div class="label">// 02 — QUICK ACTIONS</div>
+      <h2>Working References</h2>
+    </div>
+    <div class="num">02 / 02</div>
+    <div class="ar">مراجع العمل</div>
+  </div>
+
+  <div class="quick">
+    <div class="qcard">
+      <div>
+        <div class="lbl">// PRINT</div>
+        <h4>Field Manual · PDF</h4>
+        <p>Print-optimized A4 landscape version. Each section starts on its own page with balanced density.</p>
+      </div>
+      <a href="Army Field Manual-print.html">Open Print View →</a>
+    </div>
+
+    <div class="qcard">
+      <div>
+        <div class="lbl">// SOURCE</div>
+        <h4>Brand Stylesheet</h4>
+        <p>Single source of truth for colors, fonts, motifs. All deliverables import this file — edit once, propagates everywhere.</p>
+      </div>
+      <a href="styles/brand.css">Open brand.css →</a>
+    </div>
+
+    <div class="qcard">
+      <div>
+        <div class="lbl">// LOGO</div>
+        <h4>TOZ Mark · Source</h4>
+        <p>Circular emblem · 1254×1254 JPG · placed as-is on dark backgrounds. Vector master available on request.</p>
+      </div>
+      <a href="assets/logo.jpg">Open Logo →</a>
+    </div>
+  </div>
+
+
+  <!-- ===== FOOTER ===== -->
+  <div class="foot">
+    <span>TOZ · MASTER INDEX · v1.0 · 2026</span>
+    <span class="stamp-end">// END OF INDEX</span>
+    <span>TACTICAL OPERATIONS Z</span>
+  </div>
+
+</div>
+
+</body>
+</html>
